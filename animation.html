@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flashy Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-color: #121212;
+      --surface-color: #1e1e1e;
+      --primary-color: #007BFF;
+      --primary-hover: #0056b3;
+      --text-color: #e0e0e0;
+      --text-muted: #888;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      min-height: 100vh;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 30px;
+      padding: 20px;
+      background-color: var(--surface-color);
+      border-bottom: 1px solid #2a2a2a;
+      position: relative;
+      flex-wrap: wrap;
+    }
+
+    .site-name {
+      position: absolute;
+      left: 20px;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--primary-color);
+    }
+
+    .nav-link {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 18px;
+      font-weight: 600;
+      padding: 5px 0;
+      cursor: pointer;
+      position: relative;
+      transition: color 0.3s ease;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 2px;
+      background-color: var(--primary-color);
+      bottom: 0;
+      left: 0;
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 0.3s ease-out;
+    }
+
+    .nav-link:hover {
+      color: var(--text-color);
+    }
+
+    .nav-link.active {
+      color: var(--text-color);
+    }
+
+    .nav-link.active::after {
+      transform: scaleX(1);
+    }
+
+    main {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: calc(100vh - 90px);
+      padding: 20px;
+      position: relative;
+    }
+
+    .page {
+      position: absolute;
+      opacity: 0;
+      visibility: hidden;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      transition: opacity 0.5s ease-in-out, visibility 0.5s;
+    }
+
+    .page.active {
+      opacity: 1;
+      visibility: visible;
+      position: relative;
+    }
+
+    .content-card {
+      background-color: var(--surface-color);
+      padding: 50px 60px;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      border: 1px solid #2a2a2a;
+      transform: translateY(20px);
+      animation: fadeIn 0.6s ease-out forwards;
+      width: 100%;
+      max-width: 600px;
+    }
+
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 25px;
+      font-weight: 700;
+    }
+
+    p {
+      color: var(--text-muted);
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    .view-button {
+      margin-top: 10px;
+      padding: 14px 30px;
+      font-size: 1rem;
+      font-weight: 600;
+      border: none;
+      background: var(--primary-color);
+      color: white;
+      cursor: pointer;
+      border-radius: 8px;
+      transition: background-color 0.3s ease, transform 0.2s ease;
+      width: auto;
+      max-width: 100%;
+    }
+
+    .view-button:hover {
+      background: var(--primary-hover);
+      transform: translateY(-3px);
+      box-shadow: 0 4px 15px rgba(0, 123, 255, 0.3);
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        flex-direction: column;
+        gap: 12px;
+        padding-top: 60px;
+      }
+
+      .site-name {
+        position: static;
+        margin-bottom: 5px;
+      }
+
+      .content-card {
+        padding: 30px 20px;
+      }
+
+      h1 {
+        font-size: 1.8rem;
+      }
+
+      .nav-link {
+        font-size: 16px;
+      }
+
+      .view-button {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 480px) {
+      h1 {
+        font-size: 1.5rem;
+      }
+
+      p {
+        font-size: 0.95rem;
+      }
+
+      .content-card {
+        padding: 25px 15px;
+        border-radius: 10px;
+      }
+
+      .site-name {
+        font-size: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="site-name">Flashy Hub</div>
+    <a class="nav-link active" onclick="showPage('home', this)">Home</a>
+    <a class="nav-link" onclick="showPage('profile', this)">Profile</a>
+  </nav>
+
+  <main>
+    <div id="home" class="page active">
+      <div class="content-card">
+        <h1>View my latest project</h1>
+        <button class="view-button" onclick="window.location.href='https://dominykasnoreikia-wq.github.io/animation/'">View Project</button>
+      </div>
+    </div>
+
+    <div id="profile" class="page">
+      <div class="content-card">
+        <h1>You’re a guest</h1>
+        <p>Signup and login coming soon.</p>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    function showPage(pageId, clickedLink) {
+      document.querySelectorAll('.page').forEach(page => {
+        page.classList.remove('active');
+      });
+
+      document.querySelectorAll('.nav-link').forEach(link => {
+        link.classList.remove('active');
+      });
+
+      const newPage = document.getElementById(pageId);
+      if (newPage) {
+        newPage.classList.add('active');
+        const card = newPage.querySelector('.content-card');
+        if (card) {
+          const newCard = card.cloneNode(true);
+          card.parentNode.replaceChild(newCard, card);
+        }
+      }
+
+      if (clickedLink) {
+        clickedLink.classList.add('active');
+      }
+    }
+  </script>
+
+</body>
+</html>
